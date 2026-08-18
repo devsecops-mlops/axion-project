@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: axion-data-simulator
+spec:
+  selector:
+    matchLabels:
+      app: axion-data-simulator
+  template:
+    metadata:
+      labels:
+        app: axion-data-simulator
+    spec:
+      containers:
+      - name: axion-data-simulator
+        image: myregistry101.azurecr.io/axion-data-simulator:v4
+
+
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: axion-data-simulator-service
+spec:
+  selector:
+    app: axion-data-simulator
+  ports:
+  - port: 80
+    targetPort: 8000
+
+
